@@ -1,0 +1,39 @@
+{% extends 'store/base.html' %}
+{% block content %}
+<h2 style="margin-bottom:1.5rem; font-size:1.8rem; font-weight:700;">📦 My Orders</h2>
+{% if orders %}
+    {% for order in orders %}
+    <div style="background:white; border-radius:20px; padding:1.5rem; box-shadow:0 2px 10px rgba(0,0,0,0.06); margin-bottom:1.5rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+            <h3 style="font-size:1.1rem;">Order #{{ order.id }}</h3>
+            <span style="padding:0.3rem 1rem; border-radius:20px; font-size:13px; font-weight:500;
+                {% if order.status == 'delivered' %}background:#f0fff4; color:#2ecc71;
+                {% elif order.status == 'cancelled' %}background:#fff0f0; color:#e74c3c;
+                {% elif order.status == 'shipped' %}background:#f0f4ff; color:#667eea;
+                {% else %}background:#fff8e6; color:#c8860a;{% endif %}">
+                {{ order.get_status_display }}
+            </span>
+        </div>
+        <p style="color:#888; font-size:13px; margin-bottom:1rem;">📅 {{ order.created_at|date:"d M Y" }} | 📍 {{ order.city }}</p>
+        {% for item in order.items.all %}
+        <div style="display:flex; justify-content:space-between; padding:0.5rem 0; border-bottom:1px solid #f5f5f5; font-size:14px;">
+            <span>{{ item.product.name }} x{{ item.quantity }}</span>
+            <span style="color:#c8860a; font-weight:600;">₹{{ item.price }}</span>
+        </div>
+        {% endfor %}
+        <div style="display:flex; justify-content:space-between; margin-top:1rem; align-items:center;">
+            <strong style="color:#c8860a; font-size:1.1rem;">Total: ₹{{ order.total }}</strong>
+            {% if order.status == 'confirmed' %}
+                <a href="/orders/cancel/{{ order.id }}/" class="btn btn-danger" style="padding:0.4rem 1rem; font-size:13px;">Cancel Order</a>
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+{% else %}
+<div style="text-align:center; padding:4rem; background:white; border-radius:20px;">
+    <p style="font-size:3rem;">📦</p>
+    <p style="font-size:1.2rem; margin:1rem 0; color:#888;">No orders yet!</p>
+    <a href="/" class="btn btn-primary">Start Shopping</a>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends 'store/base.html' %}
+{% block content %}
+<div style="max-width:420px; margin:2rem auto;">
+    <div style="background:white; border-radius:24px; padding:2.5rem; box-shadow:0 10px 40px rgba(0,0,0,0.08);">
+        <h2 style="text-align:center; margin-bottom:0.5rem; font-size:1.8rem;">Create Account 🛍️</h2>
+        <p style="text-align:center; color:#888; margin-bottom:2rem; font-size:14px;">Join ShopNest today!</p>
+        <form method="POST">
+            {% csrf_token %}
+            {% for field in form %}
+            <div style="margin-bottom:1rem;">
+                <label style="display:block; font-size:13px; font-weight:500; margin-bottom:0.4rem;">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}
+                <p style="color:#e74c3c; font-size:12px; margin-top:0.3rem;">{{ field.errors.0 }}</p>
+                {% endif %}
+            </div>
+            {% endfor %}
+            <button type="submit" class="btn btn-primary" style="width:100%; padding:0.9rem; font-size:15px; margin-top:0.5rem;">Create Account</button>
+        </form>
+        <p style="text-align:center; margin-top:1.2rem; font-size:13px; color:#888;">Already have an account? <a href="/login/" style="color:#c8860a; font-weight:500;">Login here</a></p>
+    </div>
+</div>
+{% endblock %}

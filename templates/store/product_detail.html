@@ -1,0 +1,73 @@
+{% extends 'store/base.html' %}
+{% block content %}
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:3rem; margin-bottom:3rem;">
+    <div>
+        {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}" style="width:100%; border-radius:20px; box-shadow:0 10px 30px rgba(0,0,0,0.1);">
+        {% else %}
+            <div style="width:100%; height:400px; background:linear-gradient(135deg,#fff8e6,#ffeaa0); border-radius:20px; display:flex; align-items:center; justify-content:center; font-size:5rem;">🛍️</div>
+        {% endif %}
+    </div>
+    <div>
+        {% if product.category %}
+            <span style="background:#fff8e6; color:#c8860a; padding:0.3rem 1rem; border-radius:20px; font-size:12px; font-weight:500;">{{ product.category.name }}</span>
+        {% endif %}
+        <h1 style="font-size:2rem; font-weight:700; margin:1rem 0;">{{ product.name }}</h1>
+        <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:1rem;">
+            <span style="color:#f39c12; font-size:1.2rem;">⭐</span>
+            <span style="font-weight:600;">{{ avg_rating }}</span>
+            <span style="color:#888; font-size:13px;">({{ ratings|length }} reviews)</span>
+        </div>
+        <p style="color:#c8860a; font-size:2rem; font-weight:700; margin-bottom:1rem;">₹{{ product.price }}</p>
+        <p style="color:#666; line-height:1.8; margin-bottom:1.5rem;">{{ product.description }}</p>
+        {% if product.stock > 0 %}
+            <p style="color:#2ecc71; margin-bottom:1.5rem;">✅ In Stock ({{ product.stock }} available)</p>
+            <a href="/cart/add/{{ product.pk }}/" class="btn btn-primary" style="font-size:1rem; padding:0.9rem 2rem;">Add to Cart 🛒</a>
+        {% else %}
+            <p style="color:#e74c3c; margin-bottom:1.5rem;">❌ Out of Stock</p>
+        {% endif %}
+        <a href="/" class="btn btn-outline" style="margin-left:1rem;">← Back</a>
+    </div>
+</div>
+
+<!-- Reviews -->
+<div style="background:white; border-radius:20px; padding:2rem; box-shadow:0 2px 10px rgba(0,0,0,0.06); margin-bottom:2rem;">
+    <h3 style="margin-bottom:1.5rem; font-size:1.2rem;">Customer Reviews</h3>
+    {% for rating in ratings %}
+    <div style="padding:1rem 0; border-bottom:1px solid #f5f5f5;">
+        <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.5rem;">
+            <span style="color:#f39c12;">{% for i in "12345" %}{% if forloop.counter <= rating.stars %}⭐{% endif %}{% endfor %}</span>
+            <span style="font-weight:500; font-size:14px;">{{ rating.user.username }}</span>
+        </div>
+        <p style="color:#666; font-size:14px;">{{ rating.review }}</p>
+    </div>
+    {% empty %}
+        <p style="color:#aaa;">No reviews yet. Be the first to review!</p>
+    {% endfor %}
+</div>
+
+<!-- Add Review -->
+{% if user.is_authenticated %}
+<div style="background:white; border-radius:20px; padding:2rem; box-shadow:0 2px 10px rgba(0,0,0,0.06);">
+    <h3 style="margin-bottom:1.5rem;">Write a Review</h3>
+    <form method="POST">
+        {% csrf_token %}
+        <div style="margin-bottom:1rem;">
+            <label style="display:block; font-size:13px; font-weight:500; margin-bottom:0.4rem;">Rating</label>
+            <select name="stars" style="padding:0.7rem 1rem; border:1.5px solid #eee; border-radius:10px; font-size:14px; outline:none; width:100%;">
+                <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+                <option value="4">⭐⭐⭐⭐ Good</option>
+                <option value="3">⭐⭐⭐ Average</option>
+                <option value="2">⭐⭐ Poor</option>
+                <option value="1">⭐ Terrible</option>
+            </select>
+        </div>
+        <div style="margin-bottom:1rem;">
+            <label style="display:block; font-size:13px; font-weight:500; margin-bottom:0.4rem;">Review</label>
+            <textarea name="review" placeholder="Write your review..." style="width:100%; padding:0.8rem 1rem; border:1.5px solid #eee; border-radius:10px; font-size:14px; height:100px; resize:none; outline:none; font-family:'Inter',sans-serif;"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Submit Review</button>
+    </form>
+</div>
+{% endif %}
+{% endblock %}

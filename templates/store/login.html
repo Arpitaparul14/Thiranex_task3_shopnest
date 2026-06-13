@@ -1,0 +1,25 @@
+{% extends 'store/base.html' %}
+{% block content %}
+<div style="max-width:420px; margin:2rem auto;">
+    <div style="background:white; border-radius:24px; padding:2.5rem; box-shadow:0 10px 40px rgba(0,0,0,0.08);">
+        <h2 style="text-align:center; margin-bottom:0.5rem; font-size:1.8rem;">Welcome Back 👋</h2>
+        <p style="text-align:center; color:#888; margin-bottom:2rem; font-size:14px;">Login to your ShopNest account</p>
+        {% if form.errors %}
+        <div style="background:#fff0f0; border:1px solid #ffcccc; border-radius:8px; padding:0.8rem; margin-bottom:1rem; font-size:13px; color:#e74c3c;">Invalid username or password!</div>
+        {% endif %}
+        <form method="POST">
+            {% csrf_token %}
+            <div style="margin-bottom:1rem;">
+                <label style="display:block; font-size:13px; font-weight:500; margin-bottom:0.4rem;">Username</label>
+                <input type="text" name="username" required placeholder="Enter username" style="width:100%; padding:0.8rem 1rem; border:1.5px solid #eee; border-radius:10px; font-size:14px; outline:none; font-family:'Inter',sans-serif;">
+            </div>
+            <div style="margin-bottom:1.5rem;">
+                <label style="display:block; font-size:13px; font-weight:500; margin-bottom:0.4rem;">Password</label>
+                <input type="password" name="password" required placeholder="Enter password" style="width:100%; padding:0.8rem 1rem; border:1.5px solid #eee; border-radius:10px; font-size:14px; outline:none; font-family:'Inter',sans-serif;">
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%; padding:0.9rem; font-size:15px;">Login to ShopNest</button>
+        </form>
+        <p style="text-align:center; margin-top:1.2rem; font-size:13px; color:#888;">Don't have an account? <a href="/register/" style="color:#c8860a; font-weight:500;">Register here</a></p>
+    </div>
+</div>
+{% endblock %}

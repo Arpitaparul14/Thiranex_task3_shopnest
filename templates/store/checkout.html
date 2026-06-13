@@ -1,0 +1,54 @@
+{% extends 'store/base.html' %}
+{% block content %}
+<h2 style="margin-bottom:1.5rem; font-size:1.8rem; font-weight:700;">🧾 Checkout</h2>
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:2rem;">
+    <div style="background:white; border-radius:20px; padding:2rem; box-shadow:0 2px 10px rgba(0,0,0,0.06);">
+        <h3 style="margin-bottom:1.5rem; border-bottom:2px solid #fff8e6; padding-bottom:0.8rem;">Delivery Details</h3>
+        <form method="POST">
+            {% csrf_token %}
+            {% for field, placeholder in field_list %}
+            {% endfor %}
+            <div style="margin-bottom:1rem;">
+                <label style="display:block; font-size:13px; font-weight:500; margin-bottom:0.4rem;">Full Name</label>
+                <input type="text" name="full_name" required placeholder="Enter your full name" style="width:100%; padding:0.8rem 1rem; border:1.5px solid #eee; border-radius:10px; font-size:14px; outline:none; font-family:'Inter',sans-serif;">
+            </div>
+            <div style="margin-bottom:1rem;">
+                <label style="display:block; font-size:13px; font-weight:500; margin-bottom:0.4rem;">Phone Number</label>
+                <input type="text" name="phone" required placeholder="Enter phone number" style="width:100%; padding:0.8rem 1rem; border:1.5px solid #eee; border-radius:10px; font-size:14px; outline:none; font-family:'Inter',sans-serif;">
+            </div>
+            <div style="margin-bottom:1rem;">
+                <label style="display:block; font-size:13px; font-weight:500; margin-bottom:0.4rem;">Address</label>
+                <textarea name="address" required placeholder="Enter full address" style="width:100%; padding:0.8rem 1rem; border:1.5px solid #eee; border-radius:10px; font-size:14px; outline:none; height:80px; resize:none; font-family:'Inter',sans-serif;"></textarea>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1.5rem;">
+                <div>
+                    <label style="display:block; font-size:13px; font-weight:500; margin-bottom:0.4rem;">City</label>
+                    <input type="text" name="city" required placeholder="City" style="width:100%; padding:0.8rem 1rem; border:1.5px solid #eee; border-radius:10px; font-size:14px; outline:none; font-family:'Inter',sans-serif;">
+                </div>
+                <div>
+                    <label style="display:block; font-size:13px; font-weight:500; margin-bottom:0.4rem;">Pincode</label>
+                    <input type="text" name="pincode" required placeholder="Pincode" style="width:100%; padding:0.8rem 1rem; border:1.5px solid #eee; border-radius:10px; font-size:14px; outline:none; font-family:'Inter',sans-serif;">
+                </div>
+            </div>
+            <div style="background:#f0fff4; border:2px solid #2ecc71; border-radius:10px; padding:1rem; margin-bottom:1.5rem;">
+                <p style="font-weight:600; color:#2ecc71;">💵 Cash on Delivery</p>
+                <p style="font-size:13px; color:#666; margin-top:0.3rem;">Pay when your order arrives!</p>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%; padding:1rem; font-size:1rem;">✅ Place Order</button>
+        </form>
+    </div>
+    <div style="background:white; border-radius:20px; padding:2rem; box-shadow:0 2px 10px rgba(0,0,0,0.06); height:fit-content;">
+        <h3 style="margin-bottom:1.5rem; border-bottom:2px solid #fff8e6; padding-bottom:0.8rem;">Order Summary</h3>
+        {% for item in items %}
+        <div style="display:flex; justify-content:space-between; padding:0.8rem 0; border-bottom:1px solid #f5f5f5;">
+            <span>{{ item.product.name }} x{{ item.quantity }}</span>
+            <span style="color:#c8860a; font-weight:600;">₹{{ item.price }}</span>
+        </div>
+        {% endfor %}
+        <div style="display:flex; justify-content:space-between; margin-top:1rem; font-weight:700; font-size:1.1rem;">
+            <span>Total</span>
+            <span style="color:#c8860a;">₹{{ total }}</span>
+        </div>
+    </div>
+</div>
+{% endblock %}
